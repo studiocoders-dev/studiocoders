@@ -1,8 +1,8 @@
 # Studio Coders — Full Technical & Entity Documentation for LLMs
 
 > **Documento:** Especificación Completa de Entidad, Arquitectura y Servicios  
-> **Entidad:** Studio Coders  
-> **Operador Comercial:** Studio Coders Dev  
+> **Entidad:** Studio Coders (marca comercial: Studio Coders Dev)  
+> **Razón Social:** JESUS LEON SOLUCIONES INFORMÁTICAS E.I.R.L.  
 > **RUT:** 77.709.717-2 (Santiago, Chile)  
 > **URL:** https://studiocoders.dev  
 > **Contacto:** contacto@studiocoders.dev  
@@ -64,8 +64,8 @@ El equipo de Studio Coders construye sobre un conjunto probado en batalla:
 
 ## 4. Marco Legal y Comercial
 
-- **Operador Comercial:** Studio Coders Dev.
-- **Identificación Fiscal:** RUT 77.709.717-2 (Chile).
+- **Marca Comercial:** Studio Coders Dev.
+- **Razón Social y RUT:** JESUS LEON SOLUCIONES INFORMÁTICAS E.I.R.L., RUT 77.709.717-2 (Chile).
 - **Modalidad Contractual:** Contratos internacionales de exportación de servicios de software e ingeniería.
 - **Moneda de Cotización:** Dólares estadounidenses (USD) o presupuestos cerrados B2B.
 - **Propiedad Intelectual:** Cesión total del código fuente, repositorio en GitHub y credenciales de despliegue al cliente desde el primer commit.

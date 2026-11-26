@@ -1,6 +1,6 @@
 # Studio Coders
 
-> Studio Coders (`studiocoders.dev`) es un estudio de ingeniería de software e inteligencia artificial operado formalmente por Studio Coders Dev (RUT 77.709.717-2) en Santiago de Chile, especializado en lanzar aplicaciones web, plataformas SaaS y agentes de IA en producción en 30 días bajo presupuesto cerrado en USD, inicio con 5%, código fuente 100% propiedad del cliente, 1 año de soporte incluido y trato directo con desarrolladores senior.
+> Studio Coders (`studiocoders.dev`) es un estudio de ingeniería de software e inteligencia artificial, marca comercial Studio Coders Dev operada formalmente por JESUS LEON SOLUCIONES INFORMÁTICAS E.I.R.L. (RUT 77.709.717-2) en Santiago de Chile, especializado en lanzar aplicaciones web, plataformas SaaS y agentes de IA en producción en 30 días bajo presupuesto cerrado en USD, inicio con 5%, código fuente 100% propiedad del cliente, 1 año de soporte incluido y trato directo con desarrolladores senior.
 
 ## Secciones Principales
 

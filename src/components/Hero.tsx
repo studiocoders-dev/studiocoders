@@ -61,7 +61,7 @@ export function Hero() {
             </div>
             <div className="transition-transform duration-200 hover:-translate-y-0.5">
               <span className="block text-sm font-semibold text-[#edeff4]">USD B2B</span>
-              <span className="text-[#949aab]">RUT: 77.709.717-2</span>
+              <span className="text-[#949aab]">Presupuesto cerrado</span>
             </div>
           </div>
         </div>

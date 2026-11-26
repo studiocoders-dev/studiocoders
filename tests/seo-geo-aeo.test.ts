@@ -56,6 +56,7 @@ describe("SEO, GEO & AEO Master Blindaje Suite", () => {
       const content = fs.readFileSync(llmsPath, "utf-8");
       expect(content).toContain("Studio Coders");
       expect(content).toContain("Studio Coders Dev");
+      expect(content).toContain("JESUS LEON SOLUCIONES INFORMÁTICAS E.I.R.L.");
       expect(content).toContain("77.709.717-2");
       expect(content).toContain("Whagil IA");
       expect(content).toContain("Whalinkbot");

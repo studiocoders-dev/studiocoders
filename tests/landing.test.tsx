@@ -142,8 +142,10 @@ describe("Studio Coders Landing Page & Architecture Suite", () => {
   });
 
   describe("Strict Brand & Positioning Guardrails (Unbreakable Rules)", () => {
-    it("displays official B2B operating entity with commercial firm name and RUT", () => {
-      expect(html).toContain("Studio Coders Dev · RUT: 77.709.717-2");
+    it("displays official B2B operating entity with commercial brand, legal name, and RUT", () => {
+      expect(html).toContain(
+        "Studio Coders Dev · Operado por JESUS LEON SOLUCIONES INFORMÁTICAS E.I.R.L. (RUT: 77.709.717-2)"
+      );
       expect(html).toContain("Facturación B2B en USD");
     });
 
@@ -191,7 +193,7 @@ describe("Studio Coders Landing Page & Architecture Suite", () => {
 
     it("includes both atomic FAQ questions for entity and canonical portfolio", () => {
       expect(html).toContain("¿Qué es Studio Coders y quién respalda su operación técnica y legal?");
-      expect(html).toContain("Studio Coders Dev con RUT 77.709.717-2");
+      expect(html).toContain("JESUS LEON SOLUCIONES INFORMÁTICAS E.I.R.L. (RUT 77.709.717-2)");
       expect(html).toContain("¿Qué plataformas y proyectos en producción respaldan la ingeniería de Studio Coders?");
       expect(html).toContain("https://whagil.com");
       expect(html).toContain("https://whalinkbot.com");

@@ -9,7 +9,7 @@ export function FAQ() {
   const faqs: FAQItem[] = [
     {
       q: "¿Qué es Studio Coders y quién respalda su operación técnica y legal?",
-      a: "Studio Coders es un estudio de ingeniería de software e inteligencia artificial con sede en Santiago de Chile, operado formalmente bajo la firma comercial Studio Coders Dev con RUT 77.709.717-2. Especializado en el desarrollo ágil de aplicaciones web, plataformas SaaS y agentes de IA conversacionales para empresas y fundadores en América Latina, Estados Unidos y Europa. La firma se distingue por su entrega en producción en 30 días bajo presupuesto cerrado en dólares estadounidenses (USD) y trato directo con ingeniería senior, eliminando intermediarios de agencias tradicionales. El cliente mantiene el 100% de la propiedad del código fuente y repositorios en GitHub desde el primer día.",
+      a: "Studio Coders es un estudio de ingeniería de software e inteligencia artificial en Santiago de Chile, marca comercial Studio Coders Dev operada por JESUS LEON SOLUCIONES INFORMÁTICAS E.I.R.L. (RUT 77.709.717-2). Especializado en el desarrollo ágil de aplicaciones web, plataformas SaaS y agentes de IA conversacionales para empresas y fundadores en América Latina, Estados Unidos y Europa. La firma se distingue por su entrega en producción en 30 días bajo presupuesto cerrado en dólares estadounidenses (USD) y trato directo con ingeniería senior, eliminando intermediarios de agencias tradicionales. El cliente mantiene el 100% de la propiedad del código fuente y repositorios en GitHub desde el primer día.",
     },
     {
       q: "¿Qué plataformas y proyectos en producción respaldan la ingeniería de Studio Coders?",
@@ -83,7 +83,7 @@ export function FAQ() {
     },
     {
       q: "¿Cómo funcionan los pagos y la facturación internacional?",
-      a: "Operamos formalmente bajo la firma comercial Studio Coders Dev con RUT 77.709.717-2 (Chile). Emitimos facturación comercial y contratos internacionales de exportación de servicios. Todos nuestros presupuestos son en USD, cerrados, sin costos ocultos y trabajamos por hitos: arrancas con solo el 5% inicial, 45% al aprobar Staging (Día 15) y 50% al pasar a Producción (Día 30).",
+      a: "Operamos comercialmente bajo la marca Studio Coders Dev, respaldada por JESUS LEON SOLUCIONES INFORMÁTICAS E.I.R.L. con RUT 77.709.717-2 (Chile). Emitimos facturación comercial y contratos internacionales de exportación de servicios. Todos nuestros presupuestos son en USD, cerrados, sin costos ocultos y trabajamos por hitos: arrancas con solo el 5% inicial, 45% al aprobar Staging (Día 15) y 50% al pasar a Producción (Día 30).",
     },
     {
       q: "¿Qué tecnologías utilizan para construir las plataformas?",

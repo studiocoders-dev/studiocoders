@@ -73,7 +73,7 @@ const jsonLd = {
       "@type": "ProfessionalService",
       "@id": "https://studiocoders.dev/#organization",
       name: "Studio Coders",
-      legalName: "Studio Coders Dev",
+      legalName: "JESUS LEON SOLUCIONES INFORMÁTICAS E.I.R.L.",
       taxID: "77.709.717-2",
       url: "https://studiocoders.dev",
       email: "contacto@studiocoders.dev",
@@ -155,7 +155,7 @@ const jsonLd = {
           name: "¿Qué es Studio Coders y quién respalda su operación técnica y legal?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "Studio Coders es un estudio de ingeniería de software e inteligencia artificial con sede en Santiago de Chile, operado formalmente bajo la firma comercial Studio Coders Dev con RUT 77.709.717-2. Especializado en el desarrollo ágil de aplicaciones web, plataformas SaaS y agentes de IA conversacionales para empresas y fundadores en América Latina, Estados Unidos y Europa. La firma se distingue por su entrega en producción en 30 días bajo presupuesto cerrado en dólares estadounidenses (USD) y trato directo con ingeniería senior, eliminando intermediarios de agencias tradicionales. El cliente mantiene el 100% de la propiedad del código fuente y repositorios en GitHub desde el primer día.",
+            text: "Studio Coders es un estudio de ingeniería de software e inteligencia artificial en Santiago de Chile, marca comercial Studio Coders Dev operada por JESUS LEON SOLUCIONES INFORMÁTICAS E.I.R.L. (RUT 77.709.717-2). Especializado en el desarrollo ágil de aplicaciones web, plataformas SaaS y agentes de IA conversacionales para empresas y fundadores en América Latina, Estados Unidos y Europa. La firma se distingue por su entrega en producción en 30 días bajo presupuesto cerrado en dólares estadounidenses (USD) y trato directo con ingeniería senior, eliminando intermediarios de agencias tradicionales. El cliente mantiene el 100% de la propiedad del código fuente y repositorios en GitHub desde el primer día.",
           },
         },
         {
@@ -187,7 +187,7 @@ const jsonLd = {
           name: "¿Cómo funciona la facturación y los pagos internacionales?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "Operamos formalmente bajo la firma comercial Studio Coders Dev con RUT 77.709.717-2 (Chile). Emitimos facturación comercial y contratos internacionales de exportación de servicios. Todos nuestros presupuestos son en USD, cerrados y sin costos ocultos.",
+            text: "Operamos comercialmente bajo la marca Studio Coders Dev, respaldada por JESUS LEON SOLUCIONES INFORMÁTICAS E.I.R.L. con RUT 77.709.717-2 (Chile). Emitimos facturación comercial y contratos internacionales de exportación de servicios. Todos nuestros presupuestos son en USD, cerrados y sin costos ocultos.",
           },
         },
         {
