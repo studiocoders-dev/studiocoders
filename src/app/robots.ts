@@ -10,6 +10,7 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: "/",
+        disallow: "/cdn-cgi/",
       },
       {
         userAgent: [
@@ -25,6 +26,7 @@ export default function robots(): MetadataRoute.Robots {
           "LinkedInBot",
         ],
         allow: "/",
+        disallow: "/cdn-cgi/",
       },
     ],
     sitemap: `${baseUrl}/sitemap.xml`,

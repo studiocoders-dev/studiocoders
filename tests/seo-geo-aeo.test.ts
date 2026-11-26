@@ -25,6 +25,15 @@ describe("SEO, GEO & AEO Master Blindaje Suite", () => {
         expect(aiRule.userAgent).toContain("Bingbot");
       }
     });
+
+    it("disallows Cloudflare internal /cdn-cgi/ paths while allowing root", () => {
+      const rules = Array.isArray(robotsData.rules) ? robotsData.rules : [robotsData.rules];
+      expect(rules.length).toBeGreaterThanOrEqual(2);
+      for (const rule of rules) {
+        expect(rule.allow).toBe("/");
+        expect(rule.disallow).toBe("/cdn-cgi/");
+      }
+    });
   });
 
   describe("Dynamic Sitemap Generator", () => {
