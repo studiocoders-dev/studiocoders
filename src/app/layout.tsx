@@ -88,6 +88,10 @@ const jsonLd = {
       sameAs: [
         "https://github.com/studiocoders-dev",
         "https://www.linkedin.com/company/studiocoders-dev",
+        "https://www.instagram.com/studiocodersdev",
+        "https://www.tiktok.com/@studio.coders.dev",
+        "https://www.youtube.com/@studiocoders_dev",
+        "https://www.facebook.com/profile.php?id=61596931944110",
         "https://www.crunchbase.com/organization/studio-coders",
         "https://www.npmjs.com/package/@studiocoders/webhook-verifier",
       ],

@@ -154,6 +154,23 @@ describe("Studio Coders Landing Page & Architecture Suite", () => {
       expect(html).not.toContain("studiocoders.dev@gmail.com");
     });
 
+    it("renders all official social media links in the footer with accessible labels and canonical LinkedIn URL", () => {
+      expect(html).toContain('aria-label="Redes sociales de Studio Coders"');
+      const expectedSocials = [
+        { href: "https://github.com/studiocoders-dev", label: "GitHub de Studio Coders" },
+        { href: "https://www.linkedin.com/company/studiocoders-dev", label: "LinkedIn de Studio Coders" },
+        { href: "https://www.instagram.com/studiocodersdev", label: "Instagram de Studio Coders" },
+        { href: "https://www.tiktok.com/@studio.coders.dev", label: "TikTok de Studio Coders" },
+        { href: "https://www.youtube.com/@studiocoders_dev", label: "YouTube de Studio Coders" },
+        { href: "https://www.facebook.com/profile.php?id=61596931944110", label: "Facebook de Studio Coders" },
+      ];
+      for (const social of expectedSocials) {
+        expect(html).toContain(social.href);
+        expect(html).toContain(`aria-label="${social.label}"`);
+      }
+      expect(html).not.toContain("viewAsMember=true");
+    });
+
     it("strictly contains ZERO occurrences of the word boutique", () => {
       const lowerHtml = html.toLowerCase();
       expect(lowerHtml).not.toContain("boutique");
