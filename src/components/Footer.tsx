@@ -42,7 +42,7 @@ const SOCIAL_LINKS: SocialLink[] = [
   },
   {
     name: "Instagram",
-    href: "https://www.instagram.com/studiocodersdev",
+    href: "https://www.instagram.com/studiocoders.dev/",
     ariaLabel: "Instagram de Studio Coders",
     icon: (
       <svg
@@ -131,9 +131,12 @@ export function Footer() {
           {/* Legal and B2B Attribution */}
           <div className="text-left sm:text-right space-y-1">
             <p className="text-[#edeff4] font-medium font-mono text-xs">
-              Studio Coders Dev · Operado por JESUS LEON SOLUCIONES INFORMÁTICAS E.I.R.L. (RUT: 77.709.717-2)
+              Studio Coders Dev
             </p>
             <p className="text-[11px] text-[#9ea5b8]">
+              Operado por JESUS LEON SOLUCIONES INFORMÁTICAS E.I.R.L. (RUT: 77.709.717-2)
+            </p>
+            <p className="text-[11px] text-[#949aab]">
               Contratos internacionales de exportación · Facturación B2B en USD
             </p>
           </div>

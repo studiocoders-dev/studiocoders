@@ -142,11 +142,14 @@ describe("Studio Coders Landing Page & Architecture Suite", () => {
   });
 
   describe("Strict Brand & Positioning Guardrails (Unbreakable Rules)", () => {
-    it("displays official B2B operating entity with commercial brand, legal name, and RUT", () => {
+    it("displays official B2B operating entity with commercial brand, legal name, and RUT in three lines", () => {
+      expect(html).toContain("Studio Coders Dev");
       expect(html).toContain(
-        "Studio Coders Dev · Operado por JESUS LEON SOLUCIONES INFORMÁTICAS E.I.R.L. (RUT: 77.709.717-2)"
+        "Operado por JESUS LEON SOLUCIONES INFORMÁTICAS E.I.R.L. (RUT: 77.709.717-2)"
       );
-      expect(html).toContain("Facturación B2B en USD");
+      expect(html).toContain(
+        "Contratos internacionales de exportación · Facturación B2B en USD"
+      );
     });
 
     it("displays the official corporate email and zero public gmail mentions", () => {
@@ -159,7 +162,7 @@ describe("Studio Coders Landing Page & Architecture Suite", () => {
       const expectedSocials = [
         { href: "https://github.com/studiocoders-dev", label: "GitHub de Studio Coders" },
         { href: "https://www.linkedin.com/company/studiocoders-dev", label: "LinkedIn de Studio Coders" },
-        { href: "https://www.instagram.com/studiocodersdev", label: "Instagram de Studio Coders" },
+        { href: "https://www.instagram.com/studiocoders.dev/", label: "Instagram de Studio Coders" },
         { href: "https://www.tiktok.com/@studio.coders.dev", label: "TikTok de Studio Coders" },
         { href: "https://www.youtube.com/@studiocoders_dev", label: "YouTube de Studio Coders" },
         { href: "https://www.facebook.com/profile.php?id=61596931944110", label: "Facebook de Studio Coders" },
