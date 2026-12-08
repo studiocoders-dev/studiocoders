@@ -14,7 +14,7 @@ export function CommercialGuarantees() {
       index: "02",
       title: "Arrancas con solo el 5%",
       description:
-        "Inicias arquitectura y desarrollo con apenas el 5% del presupuesto; continúas con 45% al aprobar Staging (Día 15) y 50% al pasar a Producción (Día 30).",
+        "Inicias arquitectura y desarrollo con apenas el 5% del presupuesto; continúas con 45% al aprobar Staging (Día 15) y 50% al pasar a Producción (Día 30). Si al Día 15 en Staging no ves tus flujos núcleo operando con datos reales, no liberas el 45% hasta aprobarlo.",
       Icon: Wallet,
     },
     {
@@ -62,6 +62,21 @@ export function CommercialGuarantees() {
             Entregamos plataformas llave en mano, registradas al 100% a nombre de
             tu empresa y respaldadas con un año completo de soporte incluido.
           </p>
+
+          {/* Value Stack & B2B Anchor */}
+          <div className="mt-7 rounded-xl border border-[#2e3340] bg-[#1c1f28]/60 p-4 sm:p-5">
+            <p className="font-mono text-xs text-[#edeff4]">
+              <span className="text-[#818cf8] uppercase tracking-wider">
+                Value Stack incluido:
+              </span>{" "}
+              Arquitectura senior + Staging funcional Día 15 + Producción Día 30
+              + Repositorio 100% tuyo + 1 año de garantía técnica.
+            </p>
+            <p className="mt-2 font-mono text-xs text-[#9ea5b8]">
+              Proyectos B2B desde $2.500 USD · Presupuesto cerrado · Máximo 2
+              proyectos en paralelo por mes
+            </p>
+          </div>
         </div>
 
         <div className="mt-16 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">

@@ -5,7 +5,7 @@ export function AuditGuarantees() {
     {
       title: "Core Web Vitals en verde, medido en móvil",
       description:
-        "Móvil es la prueba real, no una laptop con fibra óptica. Monitoreamos LCP y CLS en dispositivos reales antes de entregar en producción.",
+        "Móvil es la prueba real, no una laptop con fibra óptica. Monitoreamos LCP y CLS en dispositivos reales antes de entregar en producción, para que tus anuncios y clientes en celular no abandonen antes de cargar.",
       linkLabel: "Auditar Core Web Vitals en PageSpeed",
       linkUrl: "https://pagespeed.web.dev/analysis?url=https%3A%2F%2Fwww.studiocoders.dev%2F",
     },

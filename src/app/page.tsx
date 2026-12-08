@@ -5,6 +5,7 @@ import { ImpactMetrics } from "@/components/ImpactMetrics";
 import { ServicesSection } from "@/components/ServicesSection";
 import { CommercialGuarantees } from "@/components/CommercialGuarantees";
 import { ProcessTimeline } from "@/components/ProcessTimeline";
+import { ViabilityScorecard } from "@/components/ViabilityScorecard";
 import { PortfolioShowcase } from "@/components/PortfolioShowcase";
 import { DelayCauses } from "@/components/DelayCauses";
 import { AuditGuarantees } from "@/components/AuditGuarantees";
@@ -26,6 +27,7 @@ export default function Home() {
         <ServicesSection />
         <CommercialGuarantees />
         <ProcessTimeline />
+        <ViabilityScorecard />
         <PortfolioShowcase />
         <DelayCauses />
         <AuditGuarantees />

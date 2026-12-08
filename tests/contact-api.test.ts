@@ -113,4 +113,61 @@ describe("Cloudflare Pages Function: POST /api/contact", () => {
     expect(response.status).toBe(502);
     expect(await response.json()).toMatchObject({ ok: false });
   });
+
+  it("incluye campos ANUM opcionales y resumen del Scorecard en el correo cuando se envían", async () => {
+    const fetchMock = vi.fn().mockResolvedValue(
+      new Response(JSON.stringify({ id: "email_anum_1" }), { status: 200 })
+    );
+    vi.stubGlobal("fetch", fetchMock);
+
+    const response = await onRequestPost({
+      request: makeRequest({
+        email: "cto@empresa.cl",
+        project: "Queremos reemplazar 6 planillas de operaciones por un ERP web.",
+        projectType: "Reemplazar Excel / ERP interno",
+        budgetRange: "$5.000 – $12.000",
+        diagnosticSummary:
+          "Zona Verde — Listo para MVP en 30 días (92/100) | Alcance: Hasta 4 flujos núcleo",
+      }),
+      env: { RESEND_API_KEY: "re_test_key" },
+    });
+
+    expect(response.status).toBe(200);
+    expect(await response.json()).toEqual({ ok: true });
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+
+    const [, init] = fetchMock.mock.calls[0] as [string, RequestInit];
+    const sentPayload = JSON.parse(init.body as string);
+    expect(sentPayload.text).toContain("Tipo de proyecto: Reemplazar Excel / ERP interno");
+    expect(sentPayload.text).toContain("Rango de inversión USD: $5.000 – $12.000");
+    expect(sentPayload.text).toContain("Diagnóstico 30 Días (Scorecard):");
+    expect(sentPayload.text).toContain("Zona Verde — Listo para MVP en 30 días (92/100)");
+  });
+
+  it("ignora de forma segura campos opcionales con tipos inválidos y recorta textos excesivos", async () => {
+    const fetchMock = vi.fn().mockResolvedValue(
+      new Response(JSON.stringify({ id: "email_anum_2" }), { status: 200 })
+    );
+    vi.stubGlobal("fetch", fetchMock);
+
+    const longSummary = "A".repeat(2500);
+    const response = await onRequestPost({
+      request: makeRequest({
+        email: "founder@startup.io",
+        project: "Necesito un MVP SaaS en 30 días.",
+        projectType: 12345,
+        budgetRange: null,
+        diagnosticSummary: longSummary,
+      }),
+      env: { RESEND_API_KEY: "re_test_key" },
+    });
+
+    expect(response.status).toBe(200);
+    const [, init] = fetchMock.mock.calls[0] as [string, RequestInit];
+    const sentPayload = JSON.parse(init.body as string);
+    expect(sentPayload.text).not.toContain("Tipo de proyecto:");
+    expect(sentPayload.text).not.toContain("Rango de inversión USD:");
+    expect(sentPayload.text).toContain("Diagnóstico 30 Días (Scorecard):");
+    expect(sentPayload.text).not.toContain("A".repeat(2001));
+  });
 });

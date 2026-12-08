@@ -352,4 +352,51 @@ describe("Studio Coders Landing Page & Architecture Suite", () => {
       expect(commercialSrc).toContain('aria-hidden="true"');
     });
   });
+
+  describe("Conversion Optimization under 7 Marketing Skills (Spec 027)", () => {
+    it("unifies quotation SLA to 48 horas hábiles and removes the 24-hour contradiction", () => {
+      expect(html).toContain("48 horas hábiles");
+      expect(html.toLowerCase()).not.toContain("en menos de 24 horas");
+    });
+
+    it("renders transitional Hero CTA to #diagnostico and ethical scarcity B2B anchor", () => {
+      expect(html).toContain('href="#diagnostico"');
+      expect(html).toContain("¿Cabe en 30 días? Haz el test (2 min)");
+      expect(html).toContain("Proyectos B2B desde $2.500 USD");
+      expect(html).toContain("Cupo real: 2 proyectos nuevos en paralelo por mes");
+    });
+
+    it("embeds interactive ViabilityScorecard (#diagnostico) and registers it in MotionController", () => {
+      expect(html).toContain('id="diagnostico"');
+      expect(html).toContain("¿Tu proyecto cabe en 30 días? Descúbrelo con honestidad técnica.");
+      expect(html).toContain("¿Qué necesitas construir?");
+      expect(html).toContain("Test 30 Días");
+
+      const motionCtrl = fs.readFileSync(
+        path.resolve(process.cwd(), "src/components/MotionController.tsx"),
+        "utf-8"
+      );
+      expect(motionCtrl).toContain('"diagnostico"');
+    });
+
+    it("reinforces Day-15 Staging risk reversal, Value Stack, and mobile business impact", () => {
+      expect(html).toContain(
+        "Si al Día 15 en Staging no ves tus flujos núcleo operando con datos reales, no liberas el 45% hasta aprobarlo."
+      );
+      expect(html).toContain("Value Stack incluido:");
+      expect(html).toContain("Máximo 2 proyectos en paralelo por mes");
+      expect(html).toContain(
+        "para que tus anuncios y clientes en celular no abandonen antes de cargar"
+      );
+    });
+
+    it("renders optional 1-click ANUM qualification selectors in ContactForm", () => {
+      expect(html).toContain("Tipo de proyecto");
+      expect(html).toContain("Rango de inversión USD");
+      expect(html).toContain("$2.500 – $5.000");
+      expect(html).toContain("$5.000 – $12.000");
+      expect(html).toContain("+$12.000");
+      expect(html).toContain("Por definir");
+    });
+  });
 });

@@ -10,9 +10,9 @@ export function PortfolioShowcase() {
       category: "SaaS B2B · Agentes IA Omnicanal",
       badge: "EN PRODUCCIÓN",
       description:
-        "Plataforma distribuida de automatización conversacional para el ecosistema Meta (WhatsApp, Instagram, Messenger). Diseñada con WebSockets para latencia cero, colas BullMQ sobre clúster Redis y orquestación dinámica de modelos LLM.",
+        "Atiende, cotiza y cierra ventas 24/7 por WhatsApp, Instagram y Messenger sin perder leads fuera de horario. Hoy procesa miles de conversaciones simultáneas conectadas a catálogos, agendamientos y pasarelas de pago.",
       extendedDetails:
-        "Infraestructura diseñada para empresas que necesitan orquestar agentes de venta y soporte 24/7 en alta concurrencia. Conecta catálogos, agendamientos y pasarelas de pago, procesando miles de interacciones diarias con tolerancia a fallos.",
+        "Plataforma distribuida diseñada para empresas que necesitan orquestar agentes de venta y soporte en alta concurrencia. Construida con WebSockets de baja latencia, colas BullMQ sobre clúster Redis y orquestación dinámica de modelos LLM con tolerancia a fallos.",
       specs: [
         { label: "Arquitectura", value: "Distribuida / WebSockets" },
         { label: "Colas & Cache", value: "BullMQ + Redis" },
@@ -28,9 +28,9 @@ export function PortfolioShowcase() {
       category: "Motor Cloud Asíncrono · WhatsApp",
       badge: "ALTA DISPONIBILIDAD",
       description:
-        "Infraestructura en la nube con gestión concurrente de miles de sesiones de mensajería. Sistema tolerante a fallos con reconexión automática (auto-healing) y despacho de webhooks en sub-segundos.",
+        "Evita caídas y pérdida de mensajes críticos cuando tu operación escala a miles de chats diarios en WhatsApp. Opera como motor cloud silencioso que reconecta sesiones automáticamente sin intervención manual.",
       extendedDetails:
-        "Capa de transporte desacoplada que soporta tráfico transaccional masivo para plataformas SaaS, garantizando que ningún mensaje entrante ni saliente se pierda ante caídas de red o picos de tráfico.",
+        "Capa de transporte desacoplada para plataformas SaaS con tráfico transaccional masivo: sesiones aisladas en contenedores, reconexión automática (auto-healing) y despacho de webhooks en sub-segundos ante caídas de red o picos de tráfico.",
       specs: [
         { label: "Concurrencia", value: "Sesiones aisladas en contenedores" },
         { label: "Protocolo", value: "WebSockets & Event-Driven" },
@@ -46,9 +46,9 @@ export function PortfolioShowcase() {
       category: "ERP Empresarial · Activos & Finanzas",
       badge: "33,000 LOC",
       description:
-        "Sistema empresarial crítico de más de 33,000 líneas de código para control de activos inmobiliarios y mantenimiento corporativo. Módulos de facturación recurrente, auditoría y trazabilidad operativa.",
+        "Reemplaza planillas dispersas y controla activos inmobiliarios, mantenimiento, contratistas y facturación recurrente desde un solo panel auditable. Opera en producción sobre más de 33,000 líneas de código.",
       extendedDetails:
-        "Plataforma para gestión de flujos de caja recurrentes, conciliación de pagos, generación de órdenes de trabajo para contratistas y auditoría contable con control de acceso basado en roles (RBAC).",
+        "ERP empresarial para gestión de flujos de caja recurrentes, conciliación de pagos, generación de órdenes de trabajo para contratistas y auditoría contable con control de acceso basado en roles (RBAC) sobre PostgreSQL relacional estricta.",
       specs: [
         { label: "Volumen", value: "33,000+ Líneas de Código" },
         { label: "Base de Datos", value: "PostgreSQL Relacional Estricta" },
@@ -64,9 +64,9 @@ export function PortfolioShowcase() {
       category: "Headless E-Commerce · Catálogo Cloud",
       badge: "SUB-SECOND LCP",
       description:
-        "Comercio electrónico desacoplado de máxima velocidad. Arquitectura moderna sobre Astro y Supabase con sincronización de inventario en tiempo real y tiempos de carga instantáneos.",
+        "Convierte tráfico móvil en pedidos sin perder compradores por carga lenta ni quiebres de stock. Catálogo en producción que abre en menos de un segundo y sincroniza inventario en tiempo real.",
       extendedDetails:
-        "Catálogo de productos de alta demanda con Core Web Vitals superiores a 99 puntos. Rendimiento optimizado para conversión móvil con LCP inferior a 0.8s y checkout sin fricción.",
+        "Comercio electrónico desacoplado sobre Astro y Supabase Realtime con Core Web Vitals superiores a 99 puntos. Rendimiento optimizado para conversión móvil con LCP inferior a 0.8s y checkout sin fricción.",
       specs: [
         { label: "Frontend", value: "Astro Headless SSG/SSR" },
         { label: "Base de Datos", value: "Supabase Realtime Cloud" },
@@ -82,9 +82,9 @@ export function PortfolioShowcase() {
       category: "Landing Corporativa · Agente IA de Ventas",
       badge: "NEXT.JS + WHATSAPP AI",
       description:
-        "Landing page corporativa de alta conversión en Next.js con Turbopack para taller premium de estampado DTF y sublimación. Integrada con agente de ventas inteligente en WhatsApp impulsado por Whagil IA.",
+        "Transforma visitas de redes sociales en cotizaciones personalizadas y pedidos cerrados automáticamente por WhatsApp 24/7, sin depender de atención manual uno a uno para un taller de estampado DTF y sublimación.",
       extendedDetails:
-        "Canaliza tráfico orgánico desde redes sociales hacia un embudo de ventas automatizado en WhatsApp, entregando catálogos interactivos, cotizaciones personalizadas y cerrando pedidos sin intervención humana inicial.",
+        "Landing page corporativa de alta conversión en Next.js con Turbopack integrada con agente de ventas inteligente en WhatsApp impulsado por Whagil IA, entregando catálogos interactivos y presupuestos inmediatos.",
       specs: [
         { label: "Framework", value: "Next.js App Router (Turbopack)" },
         { label: "Automatización", value: "Agente IA 24/7 en WhatsApp" },

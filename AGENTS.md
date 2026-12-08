@@ -37,6 +37,18 @@ Antes de realizar cualquier propuesta o modificación, consulta las reglas del d
 - **Metadatos, SEO & AEO (Schema.org):** [`.agents/rules/aeo-seo-metadata.md`](.agents/rules/aeo-seo-metadata.md)
 - **Posicionamiento Comercial & Marca B2B:** [`.agents/rules/business-positioning.md`](.agents/rules/business-positioning.md)
 
+### 🎯 Skills de Marketing, Copy y Conversión (`.agents/skills/`)
+
+Cuando trabajes en **copy, propuestas de valor, conversión, posicionamiento B2B, embudos interactivos o landing pages**, consulta las 7 skills instaladas en `.agents/skills/`:
+
+- **Posicionamiento B2B & ICP (`Obviously Awesome`):** [`.agents/skills/obviously-awesome/SKILL.md`](.agents/skills/obviously-awesome/SKILL.md)
+- **Diseño de Oferta, Value Stack, Garantías & Escasez Ética (`$100M Offers`):** [`.agents/skills/hundred-million-offers/SKILL.md`](.agents/skills/hundred-million-offers/SKILL.md)
+- **Claridad Narrativa, CTAs Directos/Transicionales & Consistencia (`StoryBrand`):** [`.agents/skills/storybrand-messaging/SKILL.md`](.agents/skills/storybrand-messaging/SKILL.md)
+- **Mensajes Memorables & Anti-Maldición del Conocimiento (`Made to Stick`):** [`.agents/skills/made-to-stick/SKILL.md`](.agents/skills/made-to-stick/SKILL.md)
+- **Diagnósticos y Embudos de Autoevaluación por Tiers (`Scorecard Marketing`):** [`.agents/skills/scorecard-marketing/SKILL.md`](.agents/skills/scorecard-marketing/SKILL.md)
+- **Compartibilidad Orgánica & Valor Práctico (`Contagious`):** [`.agents/skills/contagious/SKILL.md`](.agents/skills/contagious/SKILL.md)
+- **Calificación B2B ANUM & Pipeline Predecible (`Predictable Revenue`):** [`.agents/skills/predictable-revenue/SKILL.md`](.agents/skills/predictable-revenue/SKILL.md)
+
 ---
 
 ## 🚦 Los 4 Hard Code-Gates Innegociables (MANDATORIO OBLIGATORIO)
@@ -67,6 +79,7 @@ studiocoders/
 ├── ROADMAP.md                         # 🗺️ Hoja de Ruta Estratégica Completa
 ├── .agents/
 │   ├── rules/                         # 🚦 Reglas atómicas por dominio
+│   ├── skills/                        # 🎯 Skills de marketing, copy y conversión (7 frameworks)
 │   ├── specs/                         # 📋 Especificaciones funcionales (EARS + DoD)
 │   ├── plans/                         # 🛠️ Planes técnicos de implementación
 │   └── archive/                       # 📦 Resguardo histórico

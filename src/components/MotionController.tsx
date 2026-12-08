@@ -7,6 +7,7 @@ const SECTION_IDS = [
   "servicios",
   "respaldo",
   "metodo",
+  "diagnostico",
   "proyectos",
   "criterio",
   "auditoria",

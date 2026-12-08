@@ -13,12 +13,20 @@ interface ContactPayload {
   email?: unknown;
   project?: unknown;
   website?: unknown;
+  projectType?: unknown;
+  budgetRange?: unknown;
+  diagnosticSummary?: unknown;
 }
 
 const DEFAULT_TO_EMAIL = "studiocoders.dev@gmail.com";
 const DEFAULT_FROM_EMAIL = "Studio Coders <contacto@studiocoders.dev>";
 const RESEND_API_URL = "https://api.resend.com/emails";
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+function sanitizeOptionalField(value: unknown, maxLength: number): string {
+  if (typeof value !== "string") return "";
+  return value.trim().slice(0, maxLength);
+}
 
 function jsonResponse(body: Record<string, unknown>, status: number): Response {
   return new Response(JSON.stringify(body), {
@@ -49,6 +57,9 @@ export async function onRequestPost(context: CFContext): Promise<Response> {
 
   const email = typeof payload.email === "string" ? payload.email.trim() : "";
   const project = typeof payload.project === "string" ? payload.project.trim() : "";
+  const projectType = sanitizeOptionalField(payload.projectType, 120);
+  const budgetRange = sanitizeOptionalField(payload.budgetRange, 80);
+  const diagnosticSummary = sanitizeOptionalField(payload.diagnosticSummary, 2000);
 
   if (!email || email.length > 254 || !EMAIL_REGEX.test(email)) {
     return jsonResponse(
@@ -78,6 +89,24 @@ export async function onRequestPost(context: CFContext): Promise<Response> {
   const toEmail = context.env.CONTACT_TO_EMAIL?.trim() || DEFAULT_TO_EMAIL;
   const fromEmail = context.env.CONTACT_FROM_EMAIL?.trim() || DEFAULT_FROM_EMAIL;
 
+  const textLines = [
+    "Nuevo mensaje desde el formulario de studiocoders.dev",
+    "",
+    `Correo: ${email}`,
+  ];
+
+  if (projectType) {
+    textLines.push(`Tipo de proyecto: ${projectType}`);
+  }
+  if (budgetRange) {
+    textLines.push(`Rango de inversión USD: ${budgetRange}`);
+  }
+  if (diagnosticSummary) {
+    textLines.push("", "Diagnóstico 30 Días (Scorecard):", diagnosticSummary);
+  }
+
+  textLines.push("", "Descripción del proyecto:", project);
+
   const resendResponse = await fetch(RESEND_API_URL, {
     method: "POST",
     headers: {
@@ -89,14 +118,7 @@ export async function onRequestPost(context: CFContext): Promise<Response> {
       to: [toEmail],
       reply_to: email,
       subject: `Nuevo lead en studiocoders.dev — ${email}`,
-      text: [
-        "Nuevo mensaje desde el formulario de studiocoders.dev",
-        "",
-        `Correo: ${email}`,
-        "",
-        "Descripción del proyecto:",
-        project,
-      ].join("\n"),
+      text: textLines.join("\n"),
     }),
   });
 

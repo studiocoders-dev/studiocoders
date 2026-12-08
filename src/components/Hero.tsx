@@ -38,12 +38,18 @@ export function Hero() {
               Cotizar proyecto en 20 minutos
             </a>
             <a
-              href="#metodo"
+              href="#diagnostico"
               className="inline-flex h-12 w-full sm:w-auto items-center justify-center whitespace-nowrap rounded-md border border-[#2e3340] bg-[#1c1f28]/60 px-5 sm:px-7 font-mono text-xs sm:text-sm font-medium text-[#edeff4] transition-all hover:bg-[#242835] hover:border-[#9ea5b8]/40 active:scale-95"
             >
-              Conoce nuestra arquitectura
+              ¿Cabe en 30 días? Haz el test (2 min)
             </a>
           </div>
+
+          {/* Ethical Scarcity & B2B Anchor */}
+          <p className="mt-4 font-mono text-xs text-[#9ea5b8]">
+            Proyectos B2B desde $2.500 USD · Presupuesto cerrado · Cupo real: 2
+            proyectos nuevos en paralelo por mes
+          </p>
 
           {/* Trust Highlights (Minimalist Monospace) */}
           <div className="mt-14 pt-8 border-t border-[#2e3340]/60 grid grid-cols-2 gap-4 sm:grid-cols-4 font-mono text-xs text-[#9ea5b8]">

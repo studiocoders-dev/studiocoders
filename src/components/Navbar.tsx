@@ -57,6 +57,12 @@ export function Navbar() {
             Método 30 Días
           </a>
           <a
+            href="#diagnostico"
+            className="sc-nav-link hidden lg:inline-block whitespace-nowrap transition-colors hover:text-[#edeff4]"
+          >
+            Test 30 Días
+          </a>
+          <a
             href="#proyectos"
             className="sc-nav-link whitespace-nowrap transition-colors hover:text-[#edeff4]"
           >
