@@ -444,4 +444,19 @@ describe("Studio Coders Landing Page & Architecture Suite", () => {
       );
     });
   });
+
+  describe("Contact Form Direct Booking Redirect (Spec 029)", () => {
+    it("configures official whagil booking URL with controlled same-tab redirect and cancel option", () => {
+      const contactFormSrc = fs.readFileSync(
+        path.resolve(process.cwd(), "src/components/ContactForm.tsx"),
+        "utf-8"
+      );
+      expect(contactFormSrc).toContain(
+        "https://whagil.com/booking/0ce5551e-0a1e-49de-992b-f91e77783431?service=bcc06edb-9281-4272-a46c-82aedb3d9fd6"
+      );
+      expect(contactFormSrc).toContain("window.location.assign(BOOKING_URL)");
+      expect(contactFormSrc).toContain("Elegir horario ahora (20 min)");
+      expect(contactFormSrc).toContain("Quedarme en esta página");
+    });
+  });
 });

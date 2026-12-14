@@ -9,10 +9,13 @@ import {
   type ScorecardPrefillDetail,
 } from "@/lib/scorecard";
 
-const BOOKING_URL = process.env.NEXT_PUBLIC_BOOKING_URL?.trim();
-const HAS_BOOKING_URL = Boolean(
-  BOOKING_URL && BOOKING_URL.startsWith("https://")
-);
+const DEFAULT_BOOKING_URL =
+  "https://whagil.com/booking/0ce5551e-0a1e-49de-992b-f91e77783431?service=bcc06edb-9281-4272-a46c-82aedb3d9fd6";
+const ENV_BOOKING_URL = process.env.NEXT_PUBLIC_BOOKING_URL?.trim();
+const BOOKING_URL =
+  ENV_BOOKING_URL && ENV_BOOKING_URL.startsWith("https://")
+    ? ENV_BOOKING_URL
+    : DEFAULT_BOOKING_URL;
 
 export function ContactForm() {
   const [submitted, setSubmitted] = useState(false);
@@ -25,6 +28,23 @@ export function ContactForm() {
   const [budgetRange, setBudgetRange] = useState("");
   const [diagnosticSummary, setDiagnosticSummary] = useState("");
   const [diagnosticBadge, setDiagnosticBadge] = useState("");
+  const [redirectSeconds, setRedirectSeconds] = useState<number | null>(null);
+  const [redirectCancelled, setRedirectCancelled] = useState(false);
+
+  useEffect(() => {
+    if (!submitted || redirectCancelled || redirectSeconds === null) return;
+
+    if (redirectSeconds <= 0) {
+      window.location.assign(BOOKING_URL);
+      return;
+    }
+
+    const timer = window.setTimeout(() => {
+      setRedirectSeconds((prev) => (prev !== null ? prev - 1 : null));
+    }, 1000);
+
+    return () => window.clearTimeout(timer);
+  }, [submitted, redirectCancelled, redirectSeconds]);
 
   useEffect(() => {
     const applyPrefill = (detail: ScorecardPrefillDetail | null) => {
@@ -47,6 +67,8 @@ export function ContactForm() {
       }
       setSubmitted(false);
       setError(null);
+      setRedirectSeconds(null);
+      setRedirectCancelled(false);
     };
 
     try {
@@ -120,6 +142,8 @@ export function ContactForm() {
       } catch {
         // Ignore storage cleanup errors.
       }
+      setRedirectCancelled(false);
+      setRedirectSeconds(3);
       setSubmitted(true);
     } catch {
       setError(
@@ -197,24 +221,52 @@ export function ContactForm() {
               </ol>
 
               <div className="mt-6 flex flex-col items-center gap-3">
-                {HAS_BOOKING_URL && BOOKING_URL ? (
-                  <a
-                    href={BOOKING_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex h-11 items-center justify-center rounded-md bg-[#4f46e5] px-5 font-mono text-xs font-semibold tracking-wide text-white transition-all hover:bg-[#4338ca]"
+                {!redirectCancelled && redirectSeconds !== null ? (
+                  <p
+                    aria-live="polite"
+                    className="font-mono text-xs text-[#c7d2fe] text-center"
                   >
-                    ¿Prefieres elegir horario ahora? Agendar llamada (20 min) →
-                  </a>
+                    Te estamos llevando a nuestra agenda directa en{" "}
+                    <span className="font-semibold text-white">
+                      {redirectSeconds}s
+                    </span>{" "}
+                    para que elijas tu horario ahora...
+                  </p>
                 ) : null}
 
-                <button
-                  type="button"
-                  onClick={() => setSubmitted(false)}
-                  className="font-mono text-xs text-[#818cf8] underline hover:text-white"
+                <a
+                  href={BOOKING_URL}
+                  className="inline-flex h-11 items-center justify-center rounded-md bg-[#4f46e5] px-5 font-mono text-xs font-semibold tracking-wide text-white transition-all hover:bg-[#4338ca]"
                 >
-                  Enviar otro mensaje
-                </button>
+                  Elegir horario ahora (20 min) →
+                </a>
+
+                <div className="flex flex-wrap items-center justify-center gap-4">
+                  {!redirectCancelled && redirectSeconds !== null ? (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setRedirectCancelled(true);
+                        setRedirectSeconds(null);
+                      }}
+                      className="font-mono text-xs text-[#9ea5b8] underline hover:text-white"
+                    >
+                      Quedarme en esta página
+                    </button>
+                  ) : null}
+
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSubmitted(false);
+                      setRedirectSeconds(null);
+                      setRedirectCancelled(false);
+                    }}
+                    className="font-mono text-xs text-[#818cf8] underline hover:text-white"
+                  >
+                    Enviar otro mensaje
+                  </button>
+                </div>
               </div>
             </div>
           ) : (
