@@ -47,8 +47,9 @@ export function Hero() {
 
           {/* Ethical Scarcity & B2B Anchor */}
           <p className="mt-4 font-mono text-xs text-[#9ea5b8]">
-            Proyectos B2B desde $2.500 USD · Presupuesto cerrado · Cupo real: 2
-            proyectos nuevos en paralelo por mes
+            Diagnóstico desde $350 USD (descontable) · Pilotos 7–14 días ·
+            Proyectos B2B desde $2.500 USD · Cupo real: 2 proyectos nuevos en
+            paralelo por mes
           </p>
 
           {/* Trust Highlights (Minimalist Monospace) */}

@@ -93,6 +93,10 @@ export function FAQ() {
       q: "¿Trabajan con clientes de fuera de Chile?",
       a: "Sí. Nuestra sede operativa está en Santiago de Chile y trabajamos con clientes en toda Latinoamérica, Estados Unidos y España. Contratos, facturación, reuniones de alcance y revisiones se coordinan 100% de forma remota.",
     },
+    {
+      q: "¿Puedo empezar con un diagnóstico o piloto pequeño antes de invertir en un sistema completo?",
+      a: "Sí. Puedes iniciar con un Diagnóstico de Procesos e IA (1 semana, desde $350 – $500 USD) que te entrega el mapa del proceso y 3 mejoras priorizadas por retorno, y que se descuenta al 100% si decides implementar con nosotros. También ejecutamos Pilotos de Automatización o Agentes IA en 7 a 14 días (desde $900 – $1.500 USD) sobre un flujo medible, con soporte mensual opcional siempre acotado en horas y tareas por escrito.",
+    },
   ];
 
   return (

@@ -45,16 +45,17 @@ describe("Studio Coders Landing Page & Architecture Suite", () => {
     });
   });
 
-  describe("Services Section: Qué Construimos (5 Soluciones)", () => {
-    it("renders the section header and all 5 business solutions", () => {
+  describe("Services Section: Qué Construimos (6 Soluciones)", () => {
+    it("renders the section header and all 6 business solutions", () => {
       expect(html).toContain("Qué Construimos");
-      expect(html).toContain("Cinco cosas, descritas por lo que resuelven.");
-      expect(html).toContain("Sitios web y plataformas que cargan al instante");
+      expect(html).toContain("Seis soluciones, descritas por lo que resuelven.");
+      expect(html).toContain("Diagnóstico de procesos e IA (100% descontable)");
+      expect(html).toContain("Automatización de procesos operativos (Piloto 7–14 días)");
+      expect(html).toContain("Agentes de IA conectados a tus sistemas internos y WhatsApp");
+      expect(html).toContain("Sistemas internos y software a medida");
       expect(html).toContain("Aplicaciones móviles y Web Apps instalables (PWA)");
       expect(html).toContain("Fase 2");
-      expect(html).toContain("Sistemas internos y software a medida");
-      expect(html).toContain("Integraciones entre herramientas que ya usas");
-      expect(html).toContain("Inteligencia Artificial aplicada a un proceso concreto");
+      expect(html).toContain("Sitios web y plataformas que cargan al instante");
     });
   });
 
@@ -393,10 +394,54 @@ describe("Studio Coders Landing Page & Architecture Suite", () => {
     it("renders optional 1-click ANUM qualification selectors in ContactForm", () => {
       expect(html).toContain("Tipo de proyecto");
       expect(html).toContain("Rango de inversión USD");
+      expect(html).toContain("Diagnóstico / Automatización de procesos");
+      expect(html).toContain("$350 – $1.500 (Diagnóstico / Piloto)");
       expect(html).toContain("$2.500 – $5.000");
       expect(html).toContain("$5.000 – $12.000");
       expect(html).toContain("+$12.000");
       expect(html).toContain("Por definir");
+    });
+  });
+
+  describe("Value Ladder & AI Services Expansion (Spec 028)", () => {
+    it("renders OfferLadder (#modalidades) with 3 progressive B2B tiers and scoped monthly support", () => {
+      expect(html).toContain('id="modalidades"');
+      expect(html).toContain("Modalidades de Entrada");
+      expect(html).toContain("Empieza por el paso con mayor retorno para tu empresa.");
+      expect(html).toContain("Nivel 01");
+      expect(html).toContain("Nivel 02");
+      expect(html).toContain("Nivel 03");
+      expect(html).toContain("100% descontable");
+      expect(html).toContain("Desde $350 – $500 USD");
+      expect(html).toContain("7 a 14 días");
+      expect(html).toContain("Desde $900 – $1.500 USD");
+      expect(html).toContain("Programa MVP 30 Días");
+      expect(html).toContain("horas y alcance acotados por escrito");
+    });
+
+    it("registers #modalidades in MotionController and keeps OfferLadder as a pure Server Component", () => {
+      const motionCtrl = fs.readFileSync(
+        path.resolve(process.cwd(), "src/components/MotionController.tsx"),
+        "utf-8"
+      );
+      const offerLadderSrc = fs.readFileSync(
+        path.resolve(process.cwd(), "src/components/OfferLadder.tsx"),
+        "utf-8"
+      );
+      expect(motionCtrl).toContain('"modalidades"');
+      expect(offerLadderSrc).not.toContain("use client");
+      expect(offerLadderSrc).toContain("sc-section-flow");
+      expect(offerLadderSrc).toContain("sc-card-flow");
+      expect(offerLadderSrc).toContain("--stagger-index");
+      expect(offerLadderSrc).toContain('aria-hidden="true"');
+    });
+
+    it("updates Hero anchor and FAQ with Diagnosis and Pilot options without breaking brand guardrails", () => {
+      expect(html).toContain("Diagnóstico desde $350 USD (descontable)");
+      expect(html).toContain("Pilotos 7–14 días");
+      expect(html).toContain(
+        "¿Puedo empezar con un diagnóstico o piloto pequeño antes de invertir en un sistema completo?"
+      );
     });
   });
 });

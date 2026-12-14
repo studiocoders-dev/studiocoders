@@ -3,6 +3,7 @@ import { MotionController } from "@/components/MotionController";
 import { Hero } from "@/components/Hero";
 import { ImpactMetrics } from "@/components/ImpactMetrics";
 import { ServicesSection } from "@/components/ServicesSection";
+import { OfferLadder } from "@/components/OfferLadder";
 import { CommercialGuarantees } from "@/components/CommercialGuarantees";
 import { ProcessTimeline } from "@/components/ProcessTimeline";
 import { ViabilityScorecard } from "@/components/ViabilityScorecard";
@@ -25,6 +26,7 @@ export default function Home() {
         <Hero />
         <ImpactMetrics />
         <ServicesSection />
+        <OfferLadder />
         <CommercialGuarantees />
         <ProcessTimeline />
         <ViabilityScorecard />

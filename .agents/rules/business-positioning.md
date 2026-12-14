@@ -12,6 +12,10 @@ trigger: model_decision
   - **Día 2:** Presupuesto cerrado en USD, arquitectura definida e inicio del proyecto con solo el 5% de inversión inicial (esquema de hitos: 5% inicio → 45% aprobación de Staging → 50% despliegue en Producción).
   - **Día 15:** Primera versión funcional en entorno de staging para validación con tu equipo.
   - **Día 30:** Despliegue llave en mano del núcleo funcional en producción con base de datos, autenticación, pagos e IA listos (móvil vía Web App instalable PWA; tiendas nativas App Store/Google Play en Fase 2), más 1 año de garantía técnica sobre el alcance entregado (estabilidad y corrección de fallos).
+- **Escalera de Valor B2B (3 Niveles de Entrada):**
+  1. **Nivel 01 · Diagnóstico de Procesos e IA (`1 semana` · `Desde $350 – $500 USD`):** Mapeo de un proceso completo de punta a punta, 3 mejoras priorizadas por impacto/esfuerzo y costo estimado de la primera prueba. **100% descontable** si el cliente contrata la implementación.
+  2. **Nivel 02 · Piloto de Automatización o Agente IA (`7 a 14 días` · `Desde $900 – $1.500 USD`):** Un flujo operativo concreto con retorno medible (seguimiento de cotizaciones sin duplicados, conciliación, sincronización o agente IA conectado a inventario/CRM/WhatsApp con aprobación humana). Incluye pruebas reales, capacitación y soporte mensual opcional con **horas y tareas acotadas por escrito** (nunca soporte ilimitado).
+  3. **Nivel 03 · Programa MVP 30 Días (`30 días` · `Desde $2.500 USD`):** Núcleo funcional completo en producción bajo esquema `5% inicio → 45% Staging Día 15 → 50% Producción Día 30`, repositorio 100% a nombre del cliente y 1 año de garantía técnica incluido.
 - **Diferenciador:** Trato directo con el ingeniero senior (+5 años de experiencia) que diseña y audita cada línea, con aceleración multi-agente bajo estricto code-review humano, sin capas de intermediarios ni project managers teóricos.
 
 ## 2. Entidad Legal & Facturación

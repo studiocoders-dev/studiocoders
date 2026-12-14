@@ -98,4 +98,36 @@ describe("Viability Scorecard Engine (Spec 027)", () => {
     expect(combinedLower).not.toContain("de fantasía");
     expect(combinedLower).not.toContain("bolívar");
   });
+
+  it("classifies a scoped process automation with $350–$1.500 budget as Zona Verde for Diagnosis/Pilot (Spec 028)", () => {
+    const answers: ScorecardAnswers = {
+      projectType: "process-automation",
+      criticalFlows: "up-to-4",
+      nativeStores: "web-pwa",
+      currentStage: "excel-manual",
+      urgency: "this-month",
+      budgetRange: "350-1500",
+    };
+
+    const result = evaluateViability(answers);
+    expect(result.tier).toBe("green");
+    expect(result.tierLabel).toContain("Diagnóstico o Piloto");
+    expect(result.modelRecommendation).toContain("100% descontable");
+    expect(result.modelRecommendation).toContain("7–14 días");
+  });
+
+  it("classifies a broad ERP with $350–$1.500 budget honestly as Zona Amarilla recommending Diagnosis first (Spec 028)", () => {
+    const answers: ScorecardAnswers = {
+      projectType: "erp",
+      criticalFlows: "up-to-4",
+      nativeStores: "web-pwa",
+      currentStage: "excel-manual",
+      urgency: "this-month",
+      budgetRange: "350-1500",
+    };
+
+    const result = evaluateViability(answers);
+    expect(result.tier).toBe("yellow");
+    expect(result.recommendations.join(" ")).toContain("100% descontable");
+  });
 });

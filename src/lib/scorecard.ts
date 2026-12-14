@@ -1,4 +1,5 @@
 export type ProjectTypeId =
+  | "process-automation"
   | "erp"
   | "saas"
   | "ai-agent"
@@ -18,6 +19,7 @@ export type CurrentStageId =
 export type UrgencyId = "this-month" | "1-to-2-months" | "exploring";
 
 export type BudgetRangeId =
+  | "350-1500"
   | "2500-5000"
   | "5000-12000"
   | "12000-plus"
@@ -85,6 +87,7 @@ export const SCORECARD_PREFILL_EVENT = "sc:scorecard-prefill";
 export const SCORECARD_PREFILL_STORAGE_KEY = "sc_scorecard_prefill_v1";
 
 export const CONTACT_PROJECT_TYPES = [
+  "Diagnóstico / Automatización de procesos",
   "Reemplazar Excel / ERP interno",
   "MVP SaaS",
   "Agente IA / Automatización",
@@ -93,6 +96,7 @@ export const CONTACT_PROJECT_TYPES = [
 ] as const;
 
 export const CONTACT_BUDGET_RANGES = [
+  "$350 – $1.500 (Diagnóstico / Piloto)",
   "$2.500 – $5.000",
   "$5.000 – $12.000",
   "+$12.000",
@@ -100,6 +104,7 @@ export const CONTACT_BUDGET_RANGES = [
 ] as const;
 
 export const PROJECT_TYPE_LABELS: Record<ProjectTypeId, string> = {
+  "process-automation": "Diagnóstico / Automatización de procesos",
   erp: "Reemplazar Excel / ERP interno",
   saas: "MVP SaaS",
   "ai-agent": "Agente IA / Automatización",
@@ -132,6 +137,7 @@ export const URGENCY_LABELS: Record<UrgencyId, string> = {
 };
 
 export const BUDGET_RANGE_LABELS: Record<BudgetRangeId, string> = {
+  "350-1500": "$350 – $1.500 (Diagnóstico / Piloto)",
   "2500-5000": "$2.500 – $5.000",
   "5000-12000": "$5.000 – $12.000",
   "12000-plus": "+$12.000",
@@ -146,6 +152,11 @@ export const SCORECARD_QUESTIONS: readonly ScorecardQuestion[] = [
     prompt: "¿Qué necesitas construir?",
     helper: "Elige el núcleo principal que quieres ver operando en producción.",
     options: [
+      {
+        value: "process-automation",
+        label: "Diagnóstico / Automatización de procesos",
+        hint: "Detectar fugas operativas, automatizar seguimiento de cotizaciones o conectar planillas/CRM.",
+      },
       {
         value: "erp",
         label: "Reemplazar Excel / ERP interno",
@@ -277,8 +288,13 @@ export const SCORECARD_QUESTIONS: readonly ScorecardQuestion[] = [
     category: "Inversión estimada",
     prompt: "Rango de inversión B2B estimado en USD",
     helper:
-      "Nuestros proyectos B2B con presupuesto cerrado arrancan desde $2.500 USD (5% inicial).",
+      "Puedes iniciar con un Diagnóstico descontable ($350–$500 USD), un Piloto 7–14 días ($900–$1.500 USD) o un MVP 30 Días desde $2.500 USD.",
     options: [
+      {
+        value: "350-1500",
+        label: "$350 – $1.500 (Diagnóstico / Piloto)",
+        hint: "Ideal para Diagnóstico de procesos 100% descontable o un Piloto rápido de 7 a 14 días.",
+      },
       {
         value: "2500-5000",
         label: "$2.500 – $5.000",
@@ -324,6 +340,7 @@ export function evaluateViability(answers: ScorecardAnswers): ScorecardResult {
     "idea-only": 12,
   };
   const typePoints: Record<ProjectTypeId, number> = {
+    "process-automation": 10,
     "web-ecommerce": 10,
     "ai-agent": 10,
     integration: 10,
@@ -338,10 +355,19 @@ export function evaluateViability(answers: ScorecardAnswers): ScorecardResult {
     "1-to-2-months": 10,
     exploring: 6,
   };
+  const isPilotEligible =
+    (answers.projectType === "process-automation" ||
+      answers.projectType === "ai-agent" ||
+      answers.projectType === "integration") &&
+    answers.criticalFlows === "up-to-4" &&
+    answers.nativeStores === "web-pwa" &&
+    answers.currentStage !== "legacy-failing";
+
   const budgetPoints: Record<BudgetRangeId, number> = {
     "5000-12000": 13,
     "12000-plus": 13,
     "2500-5000": 11,
+    "350-1500": isPilotEligible ? 11 : 6,
     undefined: 6,
   };
   const ajusteComercial = urgencyPoints[answers.urgency] + budgetPoints[answers.budgetRange];
@@ -361,7 +387,8 @@ export function evaluateViability(answers: ScorecardAnswers): ScorecardResult {
       answers.criticalFlows === "5-to-8" ||
       answers.currentStage === "idea-only" ||
       answers.currentStage === "legacy-failing" ||
-      answers.budgetRange === "undefined");
+      answers.budgetRange === "undefined" ||
+      (answers.budgetRange === "350-1500" && !isPilotEligible));
 
   const tier: ViabilityTier = isRed ? "red" : isYellow ? "yellow" : "green";
 
@@ -392,9 +419,14 @@ export function evaluateViability(answers: ScorecardAnswers): ScorecardResult {
       "Recomendamos aislar primero el módulo más crítico y migrar datos de forma gradual para no detener tu operación actual."
     );
   }
+  if (answers.budgetRange === "350-1500" && !isPilotEligible) {
+    recommendations.push(
+      "Con un presupuesto inicial de $350 – $1.500 USD, lo más inteligente es arrancar por nuestro Nivel 1 (Diagnóstico de Procesos e IA, 100% descontable) para acotar un primer piloto rentable antes de invertir en un MVP completo."
+    );
+  }
   if (answers.budgetRange === "undefined") {
     recommendations.push(
-      "Tras los 20 minutos de alcance recibirás en 48 horas hábiles un presupuesto cerrado en USD (proyectos B2B desde $2.500 USD) para decidir con números reales."
+      "Tras los 20 minutos de alcance recibirás en 48 horas hábiles un presupuesto cerrado en USD (desde $350 USD en Diagnóstico descontable o $2.500 USD en MVP 30 Días) para decidir con números reales."
     );
   }
   if (answers.urgency === "exploring") {
@@ -404,22 +436,41 @@ export function evaluateViability(answers: ScorecardAnswers): ScorecardResult {
   }
 
   if (tier === "green") {
+    const isEntryPilot = answers.budgetRange === "350-1500" && isPilotEligible;
     if (recommendations.length === 0) {
-      recommendations.push(
-        "Tu alcance acotado y despliegue Web/PWA encajan de lleno en el ciclo de 30 días sin cortar calidad ni seguridad."
-      );
-      recommendations.push(
-        "Puedes arrancar con solo el 5% inicial y validar tus flujos núcleo con datos reales en Staging el Día 15 antes de liberar el 45%."
-      );
+      if (isEntryPilot) {
+        recommendations.push(
+          "Tu necesidad encaja perfecto para validar retorno en 1 a 2 semanas sin comprometer un desarrollo grande desde el primer día."
+        );
+        recommendations.push(
+          "Puedes iniciar con un Diagnóstico de Procesos e IA ($350 – $500 USD, 100% descontable) o pasar directo a un Piloto acotado de 7–14 días ($900 – $1.500 USD)."
+        );
+      } else {
+        recommendations.push(
+          "Tu alcance acotado y despliegue Web/PWA encajan de lleno en el ciclo de 30 días sin cortar calidad ni seguridad."
+        );
+        recommendations.push(
+          "Puedes arrancar con solo el 5% inicial y validar tus flujos núcleo con datos reales en Staging el Día 15 antes de liberar el 45%."
+        );
+      }
     }
     return {
       tier: "green",
-      tierBadge: "ZONA VERDE · ALTA VIABILIDAD",
-      tierLabel: "Zona Verde — Listo para MVP en 30 días",
-      headline: "Tu proyecto califica directo para producción en 30 días.",
-      summary: `Con un enfoque de ${PROJECT_TYPE_LABELS[answers.projectType]} acotado a ${CRITICAL_FLOWS_LABELS[answers.criticalFlows].toLowerCase()} en formato Web/PWA, tienes las condiciones ideales para lanzar una versión operativa, tuya y lista para facturar en 30 días.`,
-      modelRecommendation:
-        "Modelo recomendado: 5% inicio · 45% al aprobar Staging (Día 15) · 50% al pasar a Producción (Día 30).",
+      tierBadge: isEntryPilot
+        ? "ZONA VERDE · PILOTO / DIAGNÓSTICO"
+        : "ZONA VERDE · ALTA VIABILIDAD",
+      tierLabel: isEntryPilot
+        ? "Zona Verde — Listo para Diagnóstico o Piloto (7–14 días)"
+        : "Zona Verde — Listo para MVP en 30 días",
+      headline: isEntryPilot
+        ? "Tu proceso califica directo para un Diagnóstico descontable o Piloto rápido."
+        : "Tu proyecto califica directo para producción en 30 días.",
+      summary: isEntryPilot
+        ? `Con un enfoque de ${PROJECT_TYPE_LABELS[answers.projectType]} acotado a ${CRITICAL_FLOWS_LABELS[answers.criticalFlows].toLowerCase()}, puedes validar resultados medibles en 7 a 14 días (o arrancar con un diagnóstico 100% descontable) antes de escalar.`
+        : `Con un enfoque de ${PROJECT_TYPE_LABELS[answers.projectType]} acotado a ${CRITICAL_FLOWS_LABELS[answers.criticalFlows].toLowerCase()} en formato Web/PWA, tienes las condiciones ideales para lanzar una versión operativa, tuya y lista para facturar en 30 días.`,
+      modelRecommendation: isEntryPilot
+        ? "Modelo recomendado: Nivel 1 (Diagnóstico de Procesos e IA desde $350 – $500 USD, 100% descontable) o Nivel 2 (Piloto en 7–14 días desde $900 – $1.500 USD con soporte opcional acotado)."
+        : "Modelo recomendado: 5% inicio · 45% al aprobar Staging (Día 15) · 50% al pasar a Producción (Día 30).",
       score,
       breakdown: { alcanceMvp, preparacion, ajusteComercial },
       recommendations,
